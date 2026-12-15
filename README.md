@@ -14,7 +14,7 @@ The node is designed around the resolution presets commonly used for Minimax H3 
 - Aspect ratio selection for `16:9` and `9:16`
 - Automatic width/height swapping for portrait output
 - Useful typed outputs for connecting to other ComfyUI nodes
-- Live resolution display in the node, such as `1344 x 768`
+- Live resolution and orientation display in the node, such as `1344 x 768` and `landscape`
 - Default values chosen for a quick, simple workflow setup
 
 ## Installation
@@ -38,7 +38,7 @@ The node is designed around the resolution presets commonly used for Minimax H3 
 
 3. Restart ComfyUI, or restart the ComfyUI server if it is already running.
 
-After installation, search for **Megapixel Resolution** in the node browser under:
+After installation, search for **Resolution Picker** in the node browser under:
 
 ```text
 image/size
@@ -46,14 +46,14 @@ image/size
 
 ## Usage
 
-1. Add the **Megapixel Resolution** node to your workflow.
+1. Add the **Resolution Picker** node to your workflow.
 2. Select a value from the **Megapixels** dropdown.
    - The default is `0.98`.
 3. Select an option from the **Aspect Ratio** dropdown.
    - The default is `16:9`.
-4. Read the resulting resolution directly in the node. Connect the outputs to nodes that accept integer or string values.
+4. Read the resulting resolution and orientation directly in the node. Connect the outputs to nodes that accept integer or string values.
 
-The display updates when you change either dropdown. If either input is connected to another node, the display shows `—` because its value is not known until execution.
+The display updates when you change either dropdown. If either input is connected to another node, both display values show `—` because the input value is not known until execution.
 
 For example, the default settings display `1344 x 768` and return:
 
@@ -109,6 +109,10 @@ The following presets are available. The listed dimensions are the default `16:9
 | `1.5` | `1664 × 928` |
 | `1.8` | `1824 × 1024` |
 | `2.0` | `1920 × 1088` |
+
+## Changelog
+
+See the [changelog](CHANGELOG.md) for notable changes.
 
 ## License
 

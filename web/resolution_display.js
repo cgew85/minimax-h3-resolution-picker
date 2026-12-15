@@ -30,14 +30,14 @@ app.registerExtension({
         if (!megapixels || !aspectRatio) return;
 
         const display = document.createElement("div");
-        display.style.cssText = "color: var(--input-text, #ddd); font-size: 13px; padding: 6px 10px; text-align: center;";
-        display.textContent = "Resolution: —";
+        display.style.cssText = "color: var(--input-text, #ddd); font-size: 13px; line-height: 18px; padding: 6px 10px; text-align: center; white-space: pre-line;";
+        display.textContent = "Resolution: —\nOrientation: —";
         // The display is derived from the inputs and must not be saved as a widget value.
         node.addDOMWidget("resolution_display", "resolution_display", display, {
             serialize: false,
             hideOnZoom: false,
-            getMinHeight: () => 28,
-            getMaxHeight: () => 28,
+            getMinHeight: () => 48,
+            getMaxHeight: () => 48,
         });
         ensureDisplayFits(node);
 
@@ -50,10 +50,11 @@ app.registerExtension({
             const dimensions = presets?.[megapixels.value];
             const ratio = aspectRatio.value;
             if (connected || !dimensions || (ratio !== "16:9" && ratio !== "9:16")) {
-                display.textContent = "Resolution: —";
+                display.textContent = "Resolution: —\nOrientation: —";
             } else {
                 const [width, height] = ratio === "9:16" ? [...dimensions].reverse() : dimensions;
-                display.textContent = `Resolution: ${width} x ${height}`;
+                const orientation = ratio === "9:16" ? "portrait" : "landscape";
+                display.textContent = `Resolution: ${width} x ${height}\nOrientation: ${orientation}`;
             }
             node.setDirtyCanvas?.(true, true);
         };

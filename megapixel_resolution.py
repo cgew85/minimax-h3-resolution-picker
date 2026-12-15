@@ -36,6 +36,12 @@ class MegapixelResolution:
 
     RETURN_TYPES = ("INT", "INT", "STRING", "STRING")
     RETURN_NAMES = ("height", "width", "orientation", "aspect_ratio")
+    OUTPUT_TOOLTIPS = (
+        "Height in pixels",
+        "Width in pixels",
+        "Possible values: landscape or portrait",
+        "Possible values: 16:9 or 9:16",
+    )
     FUNCTION = "get_resolution"
     CATEGORY = "image/size"
     DESCRIPTION = (
@@ -64,5 +70,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MegapixelResolution": "Megapixel Resolution",
+    "MegapixelResolution": "Resolution Picker",
 }
